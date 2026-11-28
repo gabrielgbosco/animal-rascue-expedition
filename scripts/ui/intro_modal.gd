@@ -19,7 +19,19 @@ func _ready() -> void:
 	# Continua processando mesmo com a árvore pausada (o jogo fica parado atrás).
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
+	_apply_paper_style()
 	start_button.pressed.connect(_on_start_pressed)
+
+
+## Painel de papel e botão de madeira, como o diário e os menus (opaco e legível).
+func _apply_paper_style() -> void:
+	var panel: PanelContainer = $Control/Panel
+	var style: StyleBoxFlat = MenuStyle.panel_style()
+	style.set_content_margin_all(4)
+	panel.add_theme_stylebox_override("panel", style)
+	title_label.add_theme_color_override("font_color", MenuStyle.GREEN_DARK)
+	body_label.add_theme_color_override("font_color", MenuStyle.INK)
+	MenuStyle.apply_button_style(start_button, true, 26)
 
 
 ## Abre o modal com um título e um corpo de texto. Pausa o jogo até confirmar.

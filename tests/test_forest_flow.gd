@@ -19,9 +19,11 @@ func check(condition: bool, message: String) -> void:
 
 ## Instancia a fase na árvore e deixa o _ready rodar (modal de introdução aberto).
 func _spawn_forest() -> Node:
-	# Não grava o diário em disco durante os testes.
+	# Não grava o diário em disco nem troca de cena de verdade durante os testes.
 	Journal.persist = false
 	Journal.reset()
+	Game.transitions_enabled = false
+	Game.last_requested = ""
 	var forest: Node = FOREST_SCENE.instantiate()
 	get_tree().root.add_child(forest)
 	await get_tree().process_frame
@@ -97,6 +99,17 @@ func test_fluxo_completo_com_dois_troncos_de_3m() -> void:
 	# Regressão: antes, a travessia era disparada de novo em loop.
 	check(crossings[0] == 1, "a tartaruga deve atravessar exatamente uma vez (obtido: %d)" % crossings[0])
 	check(Journal.get_state("tartaruga") == Journal.HELPED, "ao atravessar, a tartaruga deve ficar 'ajudada' no diário")
+
+	# A ficha cita a fonte e leva à próxima fase (a da montanha).
+	var card: CuriosityCard = forest.curiosity_card
+	check(card.source_label.visible and card.source_label.text.begins_with("Fonte: "),
+		"a ficha deve mostrar a fonte (obtido: %s)" % card.source_label.text)
+	check(card.next_button.visible and card.next_button.text == "Próxima fase",
+		"a ficha da fase 1 deve oferecer a próxima fase (obtido: %s)" % card.next_button.text)
+	card.replay_button.pressed.emit()
+	check(Game.last_requested == Game.FOREST_SCENE, "'Jogar de novo' deve recarregar a floresta")
+	card.next_button.pressed.emit()
+	check(Game.last_requested == Game.MOUNTAIN_SCENE, "'Próxima fase' deve levar à montanha (obtido: %s)" % Game.last_requested)
 
 	await _cleanup(forest)
 

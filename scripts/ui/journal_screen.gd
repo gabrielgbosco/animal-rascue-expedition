@@ -26,6 +26,7 @@ const FIELDS: Array = [
 	["habitat", "Habitat"],
 	["alimentacao", "Alimentação"],
 	["curiosidade", "Curiosidade"],
+	["fonte", "Fonte"],
 ]
 
 var selected_index: int = 0
@@ -226,7 +227,8 @@ func _build_detail_page(page: Control) -> void:
 	title_box.alignment = BoxContainer.ALIGNMENT_CENTER
 	top.add_child(title_box)
 
-	detail_name = _make_label("", 42, INK)
+	detail_name = _make_label("", 36, INK)
+	detail_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title_box.add_child(detail_name)
 	detail_stamp = _make_label("", 18, INK_SOFT)
 	title_box.add_child(detail_stamp)

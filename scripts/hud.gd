@@ -18,6 +18,10 @@ func _ready() -> void:
 	PuzzleManager.puzzle_overshoot.connect(_on_puzzle_overshoot)
 	PuzzleManager.puzzle_incomplete.connect(_on_puzzle_incomplete)
 	feedback_timer.timeout.connect(_on_feedback_timer_timeout)
+	# Contorno escuro: o texto precisa ser legível sobre o céu claro da montanha.
+	for label: Label in [objective_label, progress_label, feedback_label]:
+		label.add_theme_color_override("font_outline_color", Color(0.1, 0.07, 0.04))
+		label.add_theme_constant_override("outline_size", 6)
 
 
 ## Defina o texto do objetivo da fase (ex: "Ajude a tartaruga a atravessar o rio").

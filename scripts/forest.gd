@@ -26,6 +26,7 @@ func _ready() -> void:
 	player.photo_missed.connect(_on_photo_missed)
 	turtle.crossed.connect(_on_turtle_crossed)
 	curiosity_card.replay_requested.connect(_on_replay_requested)
+	curiosity_card.next_requested.connect(_on_next_requested)
 
 	# Câmera e diário: ícones com as teclas no lado direito e o caderno (J).
 	var journal_screen := JournalScreen.new()
@@ -34,6 +35,11 @@ func _ready() -> void:
 	add_child(toolbar)
 	toolbar.watch_journal(journal_screen)
 	toolbar.watch_camera(player)
+
+	# Esc: pausa, com opção de recomeçar a fase ou voltar ao menu.
+	var pause_menu := PauseMenu.new()
+	pause_menu.restart_path = scene_file_path
+	add_child(pause_menu)
 
 	var bridge_length: String = Units.format(target_value, Units.QuantityType.LENGTH)
 	_base_objective = "Ajude a tartaruga: colete troncos até somar %s e construa a ponte na margem do rio." % bridge_length
@@ -47,7 +53,7 @@ func _ready() -> void:
 	if intro_modal:
 		intro_modal.closed.connect(_on_intro_closed)
 		intro_modal.show_intro(
-			"Fase 1 — A Ponte da Tartaruga",
+			"Fase 1 de 2 — A Ponte da Tartaruga",
 			"A tartaruga precisa atravessar o rio, mas não há ponte!\n\nColete os troncos e some os comprimentos. Quando achar que tem o suficiente, vá até a margem do rio e construa a ponte de exatamente %s.\n\nSe passar do valor, os troncos voltam e você tenta de novo.\n\nCâmera: quando um animal aparecer na tela, aperte F para fotografá-lo. Aperte J para abrir o diário." % bridge_length
 		)
 	else:
@@ -130,10 +136,17 @@ func _on_turtle_crossed() -> void:
 		data["cientifico"],
 		data["habitat"],
 		data["alimentacao"],
-		data["curiosidade"]
+		data["curiosidade"],
+		data["fonte"],
+		Game.next_label_after(scene_file_path)
 	)
 
 
 ## Reinicia a fase (botão "Jogar de novo" da ficha).
 func _on_replay_requested() -> void:
-	get_tree().reload_current_scene()
+	Game.go_to(scene_file_path)
+
+
+## Segue para a próxima fase (botão da ficha).
+func _on_next_requested() -> void:
+	Game.go_to(Game.next_scene_after(scene_file_path))

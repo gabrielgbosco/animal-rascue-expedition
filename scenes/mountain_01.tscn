@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/mountain.gd" id="1_mountain"]
+[ext_resource type="PackedScene" path="res://entities/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://entities/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://entities/intro_modal.tscn" id="4_modal"]
+[ext_resource type="PackedScene" path="res://entities/curiosity_card.tscn" id="5_card"]
+
+[node name="mountain" type="Node2D"]
+script = ExtResource("1_mountain")
+
+[node name="player" parent="." instance=ExtResource("2_player")]
+position = Vector2(160, 600)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="IntroModal" parent="." instance=ExtResource("4_modal")]
+
+[node name="CuriosityCard" parent="." instance=ExtResource("5_card")]

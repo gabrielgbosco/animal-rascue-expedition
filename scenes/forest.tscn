@@ -285,7 +285,7 @@ scale = Vector2(1.5625, 1.5625)
 texture_filter = 1
 texture = ExtResource("7_bridge")
 
-[node name="Turtle" type="Node2D" parent="." unique_id=2008646906]
+[node name="Turtle" type="Area2D" parent="." unique_id=2008646906]
 z_index = -1
 position = Vector2(2050, 716)
 scale = Vector2(0.8, 0.8)

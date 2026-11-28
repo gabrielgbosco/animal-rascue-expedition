@@ -13,6 +13,9 @@ const SUITES: Array[String] = [
 	"res://tests/test_quantity.gd",
 	"res://tests/test_journal.gd",
 	"res://tests/test_forest_flow.gd",
+	"res://tests/test_seesaw.gd",
+	"res://tests/test_mountain_flow.gd",
+	"res://tests/test_game_flow.gd",
 ]
 
 var _total: int = 0
