@@ -1,6 +1,9 @@
 # Pasta de cache/import gerada automaticamente pela Godot 4.x
 .godot/
 
+docs/video/
+docs/historia-video-google-flow.md
+
 # Pasta de build/exportação, caso você exporte dentro do próprio projeto
 build/
 export/
